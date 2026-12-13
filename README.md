@@ -4,26 +4,26 @@
 ![Supported platforms](https://badgen.net/pub/flutter-platform/fresher?style=for-the-badge)
 ![Supported SDKs](https://badgen.net/pub/dart-platform/fresher?style=for-the-badge)
 
-![Cover - Fresher: Keeps Projects Up to Date](https://raw.githubusercontent.com/signmotion/fresher/master/images/cover.webp)
+![Cover - Fresher: Keeps Projects Up to Date](https://raw.githubusercontent.com/syrokomskyi/fresher/master/images/cover.webp)
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Pub Package](https://img.shields.io/pub/v/fresher.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/fresher)
-[![Code Size](https://img.shields.io/github/languages/code-size/signmotion/fresher?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/fresher)
+[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/fresher?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/fresher)
 [![Publisher](https://img.shields.io/pub/publisher/fresher?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/signmotion/fresher/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/signmotion/fresher/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/signmotion/fresher?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/fresher/pulls)
-[![Issues](https://img.shields.io/github/issues/signmotion/fresher?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/fresher/issues)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/fresher/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/fresher/actions)
+[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/fresher?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/fresher/pulls)
+[![Issues](https://img.shields.io/github/issues/syrokomskyi/fresher?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/fresher/issues)
 [![Pub Score](https://img.shields.io/pub/points/fresher?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/fresher/score)
 
 An _invisible (means that maintenance packages are not aware of this tool)_ tool to help keep your **multiple** projects in **multiple** repositories up to date:
 automated upgrade dependencies, update links and sections in `README`, `CONTRIBUTING`, `STYLEGUIDE`, wiki, etc.
-The easy-to-use and [well-tested](https://github.com/signmotion/fresher/tree/master/test) Dart CLI.
+The easy-to-use and [well-tested](https://github.com/syrokomskyi/fresher/tree/master/test) Dart CLI.
 Feel free to use it in your awesome project.
 
-[![CodeFactor](https://codefactor.io/repository/github/signmotion/fresher/badge?style=for-the-badge)](https://codefactor.io/repository/github/signmotion/fresher)
+[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/fresher/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/fresher)
 
-Share some ❤️ and star repo to support the [Fresher: Keeps Projects Up to Date](https://github.com/signmotion/fresher).
+Share some ❤️ and star repo to support the [Fresher: Keeps Projects Up to Date](https://github.com/syrokomskyi/fresher).
 
 _If you write an article about **Fresher** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
 
@@ -167,7 +167,7 @@ variables:
   current_year: 2025
 
   owner_full_name: Andrii Syrokomskyi
-  owner_id: signmotion
+  owner_id: syrokomskyi
   owner_website: https://syrokomskyi.com
 
   publisher_id: syrokomskyi.com
@@ -179,7 +179,7 @@ Pay attention to `variables`: their values we can use in any other values. How? 
 The standardized, easy-to-use, and [well-tested](https://github.com/{owner_id}/{project_id}/tree/master/test) set for generating IDs.
 ```
 
-The `{owner_id}/{project_id}` part will be replaced by `signmotion/fresher`, which was defined above in several `+.yaml` files.
+The `{owner_id}/{project_id}` part will be replaced by `syrokomskyi/fresher`, which was defined above in several `+.yaml` files.
 
 We can even redefine `owner_website` as:
 
@@ -203,11 +203,11 @@ For example, you can define the contents of `./+/README.md` for all your project
 
 Notice: The filename is the name of the variable.
 
-Running **Fresher** will produce [this result](https://github.com/signmotion/id_gen/blob/master/README.md).
+Running **Fresher** will produce [this result](https://github.com/syrokomskyi/id_gen/blob/master/README.md).
 
 The **base** (template, configuration) of your projects is defined as separate project.
 
-I've done this for my packages, I'm using this for the new projects, and I'm [sharing this solution](https://github.com/signmotion/dart_flutter_fresher) with you. Welcome back from boring hell!
+I've done this for my packages, I'm using this for the new projects, and I'm [sharing this solution](https://github.com/syrokomskyi/dart_flutter_fresher) with you. Welcome back from boring hell!
 
 ### File Conflict Resolutions
 
@@ -268,7 +268,7 @@ cls | dart ../fresher/bin/fresher.dart --projects id_gen,title_widget .
 
 to upgrade only the `id_gen` and `title_widget` projects. Of course, replace with your good project names.
 
-I'm sharing [my "base project"](https://github.com/signmotion/dart_flutter_fresher). Just clone it and create your own **base** for your packages.
+I'm sharing [my "base project"](https://github.com/syrokomskyi/dart_flutter_fresher). Just clone it and create your own **base** for your packages.
 
 ## 🤝 Who is Using Fresher
 
@@ -282,18 +282,18 @@ Badge for `README` if you want to support **Fresher**:
 
 ### Style 1
 
-[![fresher](https://img.shields.io/badge/maintained%20with-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/signmotion/fresher)
+[![fresher](https://img.shields.io/badge/maintained%20with-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher)
 
 ```md
-[![fresher](https://img.shields.io/badge/maintained%20with-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/signmotion/fresher)
+[![fresher](https://img.shields.io/badge/maintained%20with-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher)
 ```
 
 ### Style 2
 
-[![fresher](https://img.shields.io/badge/maintained%20with-fresher-darkgreen.svg)](https://github.com/signmotion/fresher)
+[![fresher](https://img.shields.io/badge/maintained%20with-fresher-darkgreen.svg)](https://github.com/syrokomskyi/fresher)
 
 ```md
-[![fresher](https://img.shields.io/badge/maintained%20with-fresher-darkgreen.svg)](https://github.com/signmotion/fresher)
+[![fresher](https://img.shields.io/badge/maintained%20with-fresher-darkgreen.svg)](https://github.com/syrokomskyi/fresher)
 ```
 
 ## ⚡ Commands
@@ -332,7 +332,7 @@ Look at [changelog](https://pub.dev/packages/fresher/changelog).
 
 ## 👋 Welcome
 
-If you encounter any problems, feel free to [open an issue](https://github.com/signmotion/fresher/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/signmotion/fresher/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/fresher/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/fresher/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
 
 Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
 
@@ -344,7 +344,7 @@ If this is your first contribution, I'll leave you with some of the best links I
 - [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
 
 The package **Fresher** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/signmotion/fresher). Feel free to report issues
+[GitHub](https://github.com/syrokomskyi/fresher). Feel free to report issues
 or create a pull-request there.
 
 General questions are best asked on
@@ -381,4 +381,4 @@ Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambit
 
 Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/signmotion/fresher "Keeps Projects Up to Date")
+[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
