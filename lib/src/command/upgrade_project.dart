@@ -31,11 +31,6 @@ class UpgradeProject
       output('Removed `${pubspec.pathToFileLock}`.');
     }
 
-    // final outdated = await pubspec.outdated;
-    // for (final package in outdated.values) {
-    //   print('$package');
-    // }
-
     output('Upgrading `${pubspec.pathToFileYaml}`...');
     final (newContent, upgradedPackages, skippedPackages) =
         await pubspec.upgraded;
@@ -60,22 +55,6 @@ class UpgradeProject
       ...upgradedPackagesWithStatus,
       ...skippedPackagesWithStatus,
     ];
-
-    // final pubspec = Pubspec('../${project.id}');
-    // final d = pubspec.content;
-    // final dependencies = {
-    //   ...d['dependencies'] as YamlMap,
-    //   ...d['dev_dependencies'] as YamlMap,
-    // };
-    // for (final e in dependencies.entries) {
-    //   print(e);
-    //   final package = FreshPackage(
-    //     id: e.key as String,
-    //     currentYaml: e.value as String,
-    //   );
-    //   final latestVersion = await package.getLatestVersion;
-    //   print('$package, latest version `$latestVersion`');
-    // }
 
     output('Upgraded `pubspec.yaml` by path `${pubspec.pathToProject}`.');
 
