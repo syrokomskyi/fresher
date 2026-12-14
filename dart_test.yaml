@@ -1,2 +1,9 @@
+# Test files share the `_output` fixture directory, so parallel execution
+# races (one file deletes `_output` while another writes into it) and the
+# CLI subprocess tests time out under contention. Pin serial execution
+# and give the CLI-driven tests room to finish.
+concurrency: 1
+timeout: 2x
+
 tags:
   windows:
