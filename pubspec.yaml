@@ -1,8 +1,7 @@
 name: fresher
 description: >-
-  A tool to help keep your multiple projects in multiple repositories up to date:
-  automated upgrade dependencies, update links, files, etc.
-repository: https://github.com/signmotion/fresher
+  Keeps multiple projects in multiple repositories up to date: regenerates files, READMEs, and dependencies from a three-tier template hierarchy, invisibly to the maintained projects.
+repository: https://github.com/syrokomskyi/fresher
 topics:
   - tools
   - maintenance
