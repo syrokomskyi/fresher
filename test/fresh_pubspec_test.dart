@@ -1,20 +1,23 @@
+import 'dart:io';
+
 import 'package:fresher/fresher.dart';
 import 'package:json_dart/json_dart.dart';
 import 'package:test/test.dart';
-import 'package:wfile/wfile.dart';
+
+import 'util/isolated_pubspec_yaml_only.dart';
 
 Future<void> main() async {
   const project = FreshProject(sdk: '', id: 'pubspec_yaml_only');
-  final pubspec =
-      FreshPubspec.withPrefix(prefix: 'test/data', project: project);
-  final pubspecYamlOnly = WFile('${pubspec.prefix}/${project.id}');
+  late Directory sourceDir;
+  late FreshPubspec pubspec;
 
-  void copyFromOriginalYaml() =>
-      pubspecYamlOnly.copy('pubspec.original.yaml', 'pubspec.yaml');
+  setUp(() {
+    sourceDir = createIsolatedPubspecYamlOnly();
+    pubspec = FreshPubspec.withPrefix(prefix: sourceDir.path, project: project);
+  });
 
   group('correct data, outdatedAsJson', () {
     test('pubspec.yaml, no pubspec.lock', () async {
-      copyFromOriginalYaml();
       pubspec.removeLock();
       final r = await pubspec.outdatedAsJson;
       expect(r.length, 4, reason: r.sjson);
@@ -23,7 +26,6 @@ Future<void> main() async {
 
   group('correct data, outdated', () {
     test('pubspec.yaml, no pubspec.lock', () async {
-      copyFromOriginalYaml();
       pubspec.removeLock();
       final r = await pubspec.outdated;
       expect(r.length, 4, reason: r.sjson);
@@ -32,7 +34,6 @@ Future<void> main() async {
 
   group('correct data, upgrade', () {
     test('pubspec.yaml, no pubspec.lock', () async {
-      copyFromOriginalYaml();
       pubspec.removeLock();
       final content = pubspec.rawContentYaml;
       expect(content, contains('meta: ">=1.10.0 <1.12.0"'));
