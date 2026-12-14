@@ -1,7 +1,18 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/fresher/master/images/warpgogol-mark.png) open engineering
 
-Keep many Dart and Flutter projects up to date from one external base: project files, READMEs, and dependencies are regenerated from a three-tier template hierarchy — without the tool leaving any trace inside the maintained projects.
+Keep many Dart and Flutter projects up to date from one external base: project files, READMEs, and dependency versions are regenerated from a three-tier template hierarchy, so fleet maintenance rules live outside the maintained repositories.
 All maintained projects must live in the same folder as the base project; fresher resolves them as siblings by name.
+
+API fingerprint:
+
+```dart
+final options = ToolOptions()
+  ..sourceFolder = 'maintenance_base'
+  ..projectIds = ['id_gen']
+  ..noChanges = true;
+
+await Tool(options).freshAll();
+```
 
 [![Pub version](https://img.shields.io/pub/v/fresher.svg)](https://pub.dev/packages/fresher)
 [![CI](https://github.com/syrokomskyi/fresher/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/fresher/actions/workflows/dart-ci.yml)
@@ -11,17 +22,29 @@ All maintained projects must live in the same folder as the base project; freshe
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Dart package `fresher` to this project. Use `package:fresher/fresher.dart` and the package's `Tool` class instead of handwritten file-projection scripts. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Dart package `fresher` to this project.
+
+Inspect the installed package version and public API. Use `package:fresher/tool_fresher.dart` and the package's `Tool` class instead of handwritten file-projection scripts while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Set up a maintenance base for a fleet of packages:**
 
-> Set up a fresher base project that maintains several Dart packages with `fresher` in a Dart command-line program. Define root-tier variables in `+.yaml`, project README templates through `+`-folders, run a `--no-changes` dry run first, report which files would change per project, and make any required project changes.
+```text
+Set up a fresher base project that maintains several Dart packages with `fresher` in a Dart command-line program.
+
+Define root-tier variables in `+.yaml`, project README templates through `+` folders, and run a `--no-changes` dry run first. Use a scratch fleet rather than production repositories and report which files would change per project.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -34,7 +57,7 @@ dart pub add fresher
 Import it:
 
 ```dart
-import 'package:fresher/fresher.dart';
+import 'package:fresher/tool_fresher.dart';
 ```
 
 From the base project folder — the directory holding the `+` tier folders:
@@ -165,7 +188,7 @@ The tools compose rather than compete: a fleet can run Melos for analysis and pu
 
 Use the capability map for the complete CLI surface.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 The positional argument is the base-project path, and maintained projects resolve as its siblings — a fleet that lives in one parent folder. There is no per-project configuration inside the maintained projects themselves; the base knows them by folder name.
 
@@ -176,6 +199,8 @@ Fresher projects any file structure, not only Dart ones — the tier mechanics a
 ## Verification
 
 CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
 
 See [Dart CI](https://github.com/syrokomskyi/fresher/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/fresher/tree/master/test).
 
@@ -194,10 +219,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/fresher/master/images/warpgogol-mark.png) open engineering
