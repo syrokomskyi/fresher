@@ -288,17 +288,6 @@ class Fresher {
         .expand((e) => e)
         .toList();
 
-    files.map((file) {
-      final w = WFile(file);
-      final sc = scope(w.npath, sdk: sdk, projectId: projectId);
-      return FreshVariable(
-        scope: sc,
-        names: FreshVariable.generateNames(w.basenameWithoutExtension),
-        rawValue: w.readAsText()!,
-        leaveSpaces: o.leaveSpaces,
-      );
-    });
-
     Iterable<FreshVariable> look(WFile w) => w.basename == fresherFile
         ? allFileVariables(w.path, sdk: sdk, projectId: projectId)
         : [
