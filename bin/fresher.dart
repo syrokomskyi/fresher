@@ -17,7 +17,7 @@ Future<void> main(List<String> args) async {
 }
 
 Future<void> run(List<String> args) async {
-  print('Argumets: ${args.sjsonInLineWithoutWrappers}');
+  print('Arguments: ${args.sjsonInLineWithoutWrappers}');
   final parser = ArgParser();
 
   parser.addOption(
