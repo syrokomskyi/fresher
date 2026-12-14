@@ -35,10 +35,10 @@ Future<void> main() async {
       copyFromOriginalYaml();
       pubspec.removeLock();
       final content = pubspec.rawContentYaml;
-      expect(content, contains('meta: ">=1.10.0 <3.0.0"'));
-      expect(content, contains('uuid: ^4.1.0'));
-      expect(content, contains('lints: ^3.0.0'));
-      expect(content, contains('test: ^1.25.2'));
+      expect(content, contains('meta: ">=1.10.0 <1.12.0"'));
+      expect(content, contains('uuid: ^3.0.0'));
+      expect(content, contains('lints: ^2.0.0'));
+      expect(content, contains('http: ^0.13.0'));
 
       final (newContent, upgraded, skipped) = await pubspec.upgraded;
       expect(newContent, isNot(equals(content)));
