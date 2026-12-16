@@ -15,7 +15,7 @@ topics:
 # You can calculate the number version code by this formula:
 #   code = m[A]jor * 100 * 100 + m[I]nor * 100 + [P]atch
 # Otherwise: +AAIIPP
-version: 0.1.5
+version: 1.0.0
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -27,7 +27,7 @@ dependencies:
   collection: ">=1.18.0 <3.0.0"
   emoji_regex: ^0.0.5
   equatable: ^3.0.0
-  json_dart: ^0.1.5
+  json_dart: ">=0.1.5 <2.0.0"
   logger: ^2.8.0
   meta: ">=1.10.0 <3.0.0"
   mustache_template: ^2.0.6
@@ -36,7 +36,7 @@ dependencies:
   pub_semver: ^2.2.1
   pub_updater: ^0.6.0
   recase: ^4.1.0
-  wfile: ^0.5.4
+  wfile: ">=0.5.4 <2.0.0"
   yaml: ^3.1.4
 
 dev_dependencies:

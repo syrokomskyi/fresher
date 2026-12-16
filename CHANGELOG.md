@@ -1,33 +1,57 @@
 # Changelog
 
-All notable changes to the project `Fresher` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
+
+## Unreleased
+
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Widened the `json_dart` and `wfile` constraints to accept both the previously published 0.x lines and the 1.x stabilization line.
+- Mechanically advanced the pubspec test fixture to 5.0.0 as part of the same fleet-wide reset.
 
 ## 0.1.5
 
-- Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
-- Enhanced [Fresher's badge](https://github.com/signmotion/fresher).
+### Docs
+
+- Added the webduet.de link and refreshed the Fresher badge.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.1.4
 
-- Enhanced `README`.
+### Docs
+
+- Improved README.
 
 ## 0.1.3
 
-- Clarification for the `README` **Usage** section.
-- Provided screenshots.
+### Docs
+
+- Clarified README usage and added screenshots.
 
 ## 0.1.2
 
-- Improved `README`: expanded content, abbreviated title, reformatting, etc.
-- Reduced a log output.
-- Fixed loss of output when multiple projects are present.
+### Fixed
+
+- Reduced log output and fixed loss of output when multiple projects are present.
+
+### Docs
+
+- Expanded and reformatted README.
 
 ## 0.1.1
+
+### Fixed
 
 - Corrected syntax.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
