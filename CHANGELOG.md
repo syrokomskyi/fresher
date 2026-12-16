@@ -15,6 +15,7 @@ All notable changes to this project are documented here. Entries are grouped by 
 ### Fixed
 
 - Made the CLI integration tests run in a hermetic sandbox and skip unrelated git-log generation, so they no longer mutate sibling product checkouts or spend their timeout budget outside the behavior under test.
+- Dependency upgrade analysis no longer deletes `pubspec.lock`, including during `--no-changes` dry runs.
 
 ## 0.1.5
 

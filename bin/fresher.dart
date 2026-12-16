@@ -34,8 +34,7 @@ Future<void> run(List<String> args) async {
 
   parser.addFlag(
     'no-changes',
-    help: 'Leave destination files without changes: just a log output.'
-        ' But `pubspec.lock`s will be deleted from projects.',
+    help: 'Leave destination files without changes: just a log output.',
     negatable: false,
   );
 

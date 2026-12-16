@@ -86,5 +86,26 @@ Future<void> main() async {
       );
       await expectLater(process.stdout, emitsThrough('Result prepared.'));
     });
+
+    // Defect F-0023: dry-run upgrade analysis must not delete project lockfiles.
+    test('keeps pubspec.lock during no-changes upgrade analysis', () async {
+      final sandbox = prepareCliSandbox();
+      final lockFile = File(
+        p.join(p.dirname(sandbox.runner), 'id_gen', 'pubspec.lock'),
+      );
+      final lockBytesBefore = lockFile.readAsBytesSync();
+
+      final process = await cli.run([
+        sandbox.script,
+        '--projects=id_gen',
+        '--no-changes',
+        '--no-git-logs',
+        sandbox.source,
+      ], workingDirectory: sandbox.runner);
+      await expectLater(process.stdout, emitsThrough('Result prepared.'));
+
+      expect(lockFile.existsSync(), isTrue);
+      expect(lockFile.readAsBytesSync(), lockBytesBefore);
+    });
   }, tags: ['windows']);
 }

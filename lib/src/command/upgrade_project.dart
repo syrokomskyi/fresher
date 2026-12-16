@@ -25,12 +25,6 @@ class UpgradeProject
       throw PathNotFoundException(pubspec.pathToFileYaml, const OSError());
     }
 
-    if (pubspec.existsLock) {
-      output('Removing `${pubspec.pathToFileLock}`...');
-      pubspec.removeLock();
-      output('Removed `${pubspec.pathToFileLock}`.');
-    }
-
     output('Upgrading `${pubspec.pathToFileYaml}`...');
     final (newContent, upgradedPackages, skippedPackages) =
         await pubspec.upgraded;
