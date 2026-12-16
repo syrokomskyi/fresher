@@ -136,7 +136,7 @@ file_conflict_resolutions:
 
 variables:
   owner_id: syrokomskyi
-  publisher_id: syrokomskyi.com
+  publisher_id: warpgogol.com
 ```
 
 Values template with [mustache syntax](https://mustache.github.io): `syrokomskyi` inside any file or variable is substituted at projection time, variables can reference other variables, and nesting resolves to any depth.
