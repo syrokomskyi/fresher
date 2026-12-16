@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.0
+
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.14.0 <4.0.0` for the current runtime dependency line.
+- Updated runtime dependency constraints to the maximum resolvable line: `collection` `>=1.19.1 <3.0.0`, `meta` `>=1.19.0 <3.0.0`, `path` `>=1.9.1 <3.0.0`, `process` `^5.0.6`.
+- Updated fleet-internal dependency constraints to the new published line: `json_dart` `^1.1.0`, `wfile` `^1.1.0`.
+- Updated development dependency constraints: `test` `^1.34.0`.
+- Kept `chalkdart` on the highest resolvable 2.x line because `cli_table` 1.0.2 still requires `chalkdart` 2.x; the 3.x line is not resolvable without replacing that table dependency.
+
 ## 1.0.0
 
 ### Changed
