@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.1
+
+### Changed
+
+- Shortened the pubspec description to the PubDev-compatible length without changing the documented product scope.
+- Updated `chalkdart` to the 3.x line and replaced the external `cli_table` dependency with a small internal terminal-table renderer, because `cli_table` 1.0.2 still constrains `chalkdart` to 2.x.
+
+### CI/Infra
+
+- Regenerated the Dart CI workflow from the Fresher template; the format gate now scans tracked Dart files instead of generated or ignored build output.
+
 ## 1.1.0
 
 ### Changed

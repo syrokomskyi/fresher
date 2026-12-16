@@ -34,16 +34,21 @@ class FreshAllResultRunner extends ResultRunner {
       final files = filesWithStatus[key];
       if (files != null && files.isNotEmpty) {
         r += '$newLine${key.blueBright}$newLine';
-        final table = Table(
-          header: const ['Status', 'File'].map((s) => s.whiteBright).toList(),
-          columnAlignment: const [HorizontalAlign.right, HorizontalAlign.left],
-        );
+        final rows = <List<String>>[];
         // group and sort
         final sorted = List.of(files, growable: false)..sort();
         for (final l in sorted) {
           final s = l.file.key;
-          table.add([l.status.coloredName, s]);
+          rows.add([l.status.coloredName, s]);
         }
+        final table = renderTerminalTable(
+          header: const ['Status', 'File'].map((s) => s.whiteBright).toList(),
+          rows: rows,
+          columnAlignment: const [
+            TerminalTableAlign.right,
+            TerminalTableAlign.left,
+          ],
+        );
         r += '$table$newLine';
       }
 
@@ -53,33 +58,35 @@ class FreshAllResultRunner extends ResultRunner {
       } else {
         final packages = packagesWithStatus[key];
         if (packages != null && packages.isNotEmpty) {
-          final table = Table(
-            header: const [
-              'Status',
-              'Package',
-              'version',
-              'upgraded',
-            ].map((s) => s.whiteBright).toList(),
-            columnAlignment: const [
-              HorizontalAlign.right,
-              HorizontalAlign.left,
-              HorizontalAlign.right,
-              HorizontalAlign.right,
-            ],
-          );
+          final rows = <List<String>>[];
           // group and sort
           final sorted = List.of(packages, growable: false)..sort();
           for (final l in sorted) {
             final resolvable = l.status == UpdatedPackageStatus.modified
                 ? l.package.resolvable
                 : '';
-            table.add([
+            rows.add([
               l.status.coloredName,
               l.package.id,
               l.package.currentYaml,
               resolvable,
             ]);
           }
+          final table = renderTerminalTable(
+            header: const [
+              'Status',
+              'Package',
+              'version',
+              'upgraded',
+            ].map((s) => s.whiteBright).toList(),
+            rows: rows,
+            columnAlignment: const [
+              TerminalTableAlign.right,
+              TerminalTableAlign.left,
+              TerminalTableAlign.right,
+              TerminalTableAlign.right,
+            ],
+          );
           r += '$table$newLine';
         }
       }
