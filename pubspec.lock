@@ -541,10 +541,10 @@ packages:
     dependency: "direct main"
     description:
       name: wfile
-      sha256: f305d1b741d2359ca3acf1be99df532a9ae3d42edaf39eba9abc4b942b85b6c7
+      sha256: a606f69b20cbe0cc43f7d54231f18b7301dae3ba1371c5f435a243dccea71eed
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
+    version: "1.1.1"
   xml:
     dependency: transitive
     description:
