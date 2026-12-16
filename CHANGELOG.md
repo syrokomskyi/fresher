@@ -9,7 +9,7 @@ All notable changes to this project are documented here. Entries are grouped by 
 ### Changed
 
 - Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
-- Widened the `json_dart` and `wfile` constraints to accept both the previously published 0.x lines and the 1.x stabilization line.
+- Narrowed the `json_dart` and `wfile` constraints to the 1.x stabilization line for publication, preventing mixed 0.x/1.x resolution across the fleet API surface.
 - Mechanically advanced the pubspec test fixture to 5.0.0 as part of the same fleet-wide reset.
 
 ### Fixed
