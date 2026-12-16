@@ -11,11 +11,7 @@ Future<void> main() async {
     const source = '';
     final options = FresherOptions()..sourceDirectory = Directory(source);
     const project = FreshProject(sdk: '', id: 'fresher');
-    final command = GitLog(
-      options,
-      pathPrefix: source.npath,
-      project: project,
-    );
+    final command = GitLog(options, pathPrefix: source.npath, project: project);
 
     test('run', () async {
       WFile(fresherOutputFolder).delete();

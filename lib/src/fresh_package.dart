@@ -114,16 +114,16 @@ class FreshPackage extends Equatable implements Comparable<FreshPackage> {
 
   @override
   List<Object?> get props => [
-        project,
-        id,
-        kind,
-        isDiscontinued,
-        currentLock,
-        currentYaml,
-        upgradable,
-        resolvable,
-        latest,
-      ];
+    project,
+    id,
+    kind,
+    isDiscontinued,
+    currentLock,
+    currentYaml,
+    upgradable,
+    resolvable,
+    latest,
+  ];
 
   /// ! Compare by [id] and [currentYaml] version.
   @override

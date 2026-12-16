@@ -12,12 +12,11 @@ class FreshPubspec extends Pubspec {
   factory FreshPubspec.withPrefix({
     required String prefix,
     required FreshProject project,
-  }) =>
-      FreshPubspec(
-        p.join(prefix, project.id).npath,
-        prefix: prefix,
-        project: project,
-      );
+  }) => FreshPubspec(
+    p.join(prefix, project.id).npath,
+    prefix: prefix,
+    project: project,
+  );
 
   final String prefix;
 
@@ -114,17 +113,21 @@ class FreshPubspec extends Pubspec {
       rethrow;
     }
 
-    final outputStdout =
-        await process.stdout.transform(utf8.decoder).join(newLine);
+    final outputStdout = await process.stdout
+        .transform(utf8.decoder)
+        .join(newLine);
     final exitCode = await process.exitCode;
     if (exitCode != 0) {
       logger.i(outputStdout);
-      final outputStderr =
-          await process.stderr.transform(utf8.decoder).join(newLine);
+      final outputStderr = await process.stderr
+          .transform(utf8.decoder)
+          .join(newLine);
       logger.e(outputStderr);
-      throw Exception('Process `$executable` with `$args` failed.'
-          ' Exit code is $exitCode.'
-          ' Error output: `$outputStderr`.');
+      throw Exception(
+        'Process `$executable` with `$args` failed.'
+        ' Exit code is $exitCode.'
+        ' Error output: `$outputStderr`.',
+      );
     }
 
     return (outputStdout.jsonMap['packages'] as List<dynamic>)

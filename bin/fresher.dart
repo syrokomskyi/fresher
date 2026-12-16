@@ -22,7 +22,8 @@ Future<void> run(List<String> args) async {
 
   parser.addOption(
     'projects',
-    help: 'Project IDs to update.'
+    help:
+        'Project IDs to update.'
         ' If empty, all known projects will be updated.',
   );
 

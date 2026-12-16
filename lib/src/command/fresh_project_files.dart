@@ -21,18 +21,21 @@ class FreshProjectFiles
     for (final file in files) {
       final from = file.file.npath;
       final to = file.pathToFileForUpdate(pathPrefix, project.id);
-      final pfrom =
-          from.replaceFirst('./', '').replaceFirst('$fresherPrefix/', '');
+      final pfrom = from
+          .replaceFirst('./', '')
+          .replaceFirst('$fresherPrefix/', '');
       output('$pfrom -> $to');
       if (file.fileConflictResolution != FileConflictResolution.overwrite) {
         output(
-            '  with conflict resolution ${file.fileConflictResolution.name}');
+          '  with conflict resolution ${file.fileConflictResolution.name}',
+        );
       }
 
       final fileTo = WFile(to);
       final prevContent = fileTo.readAsBytes();
-      final content =
-          file.binary ? file.rawValueAsBytes : file.valueAsBytes(variables);
+      final content = file.binary
+          ? file.rawValueAsBytes
+          : file.valueAsBytes(variables);
 
       late final UpdatedFileStatus status;
       if (prevContent == null) {

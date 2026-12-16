@@ -4,10 +4,8 @@ part of '../fresher.dart';
 /// Reason this class: no maintainability. See [PR](https://github.com/jonahwilliams/mustache/pull/6).
 /// TODO(sign): Remove after upgrade package with this [PR](https://github.com/jonahwilliams/mustache/pull/6).
 class EmojiTemplate {
-  const EmojiTemplate(
-    this.source, {
-    this.braces = const ['^', '^'],
-  }) : assert(braces.length == 2);
+  const EmojiTemplate(this.source, {this.braces = const ['^', '^']})
+    : assert(braces.length == 2);
 
   final String source;
 
@@ -22,7 +20,7 @@ class EmojiTemplate {
     var id = 1;
     final map = {
       for (final m in matches)
-        '${braces.first}${id++}${braces.last}': m.group(0)!
+        '${braces.first}${id++}${braces.last}': m.group(0)!,
     };
     for (final e in map.entries) {
       ps = ps.replaceAll(e.value, e.key);

@@ -42,33 +42,32 @@ Future<void> main() async {
   group('call dart.exe, fast check', () {
     test('pub get', () async {
       final process = await cli.run(['--version']);
-      await expectLater(
-        process.stdout,
-        emits(startsWith('Dart SDK version:')),
-      );
+      await expectLater(process.stdout, emits(startsWith('Dart SDK version:')));
     });
   }, tags: ['windows']);
 
   group(
-      'fresher.dart --projects=id_gen --no-changes --no-upgrade --no-git-logs',
-      () {
-    test('check maintained projects', () async {
-      final sandbox = prepareCliSandbox();
-      final process = await cli.run([
-        sandbox.script,
-        '--projects=id_gen',
-        '--no-changes',
-        '--no-upgrade',
-        '--no-git-logs',
-        sandbox.source,
-      ], workingDirectory: sandbox.runner);
-      await expectLater(
-        process.stdout,
-        emitsThrough(startsWith('Maintained ')),
-      );
-      await expectLater(process.stdout, emitsThrough('Result prepared.'));
-    });
-  }, tags: ['windows']);
+    'fresher.dart --projects=id_gen --no-changes --no-upgrade --no-git-logs',
+    () {
+      test('check maintained projects', () async {
+        final sandbox = prepareCliSandbox();
+        final process = await cli.run([
+          sandbox.script,
+          '--projects=id_gen',
+          '--no-changes',
+          '--no-upgrade',
+          '--no-git-logs',
+          sandbox.source,
+        ], workingDirectory: sandbox.runner);
+        await expectLater(
+          process.stdout,
+          emitsThrough(startsWith('Maintained ')),
+        );
+        await expectLater(process.stdout, emitsThrough('Result prepared.'));
+      });
+    },
+    tags: ['windows'],
+  );
 
   group('fresher.dart --projects=id_gen --no-changes --no-git-logs', () {
     test('check upgraded dependencies', () async {

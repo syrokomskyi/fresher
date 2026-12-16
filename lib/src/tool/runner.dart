@@ -10,12 +10,15 @@ abstract class Runner<R> {
 
   void pr(String s) => print(s);
 
-  void printis(String s, {bool finalizer = true}) =>
-      pr('\n$currentIndent$step) $s'
-          '${!finalizer || s.endsWith('.') ? '' : '...'}');
+  void printis(String s, {bool finalizer = true}) => pr(
+    '\n$currentIndent$step) $s'
+    '${!finalizer || s.endsWith('.') ? '' : '...'}',
+  );
 
-  void printi(String s, {bool finalizer = true}) => pr('$currentIndent$s'
-      '${!finalizer || s.endsWith('.') ? '' : '.'}');
+  void printi(String s, {bool finalizer = true}) => pr(
+    '$currentIndent$s'
+    '${!finalizer || s.endsWith('.') ? '' : '.'}',
+  );
 
   int step = 0;
 

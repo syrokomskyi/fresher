@@ -1,10 +1,7 @@
 part of '_.dart';
 
 class PackageWithStatus implements Comparable<PackageWithStatus> {
-  const PackageWithStatus({
-    required this.package,
-    required this.status,
-  });
+  const PackageWithStatus({required this.package, required this.status});
 
   final FreshPackage package;
   final UpdatedPackageStatus status;
@@ -14,9 +11,10 @@ class PackageWithStatus implements Comparable<PackageWithStatus> {
   int compareTo(PackageWithStatus other) => '$this'.compareTo('$other');
 
   @override
-  String toString() => '$status\t${package.id} ${package.currentYaml} '
-          '${status == UpdatedPackageStatus.modified ? package.resolvable : ""}'
-      .trim();
+  String toString() =>
+      '$status\t${package.id} ${package.currentYaml} '
+              '${status == UpdatedPackageStatus.modified ? package.resolvable : ""}'
+          .trim();
 }
 
 enum UpdatedPackageStatus {
@@ -29,11 +27,11 @@ enum UpdatedPackageStatus {
   final int priority;
 
   String get coloredName => switch (name) {
-        'unspecified' => spacedName.white.onRed,
-        'modified' => spacedName.white.onYellow,
-        'unchanged' => spacedName.gray,
-        _ => spacedName,
-      };
+    'unspecified' => spacedName.white.onRed,
+    'modified' => spacedName.white.onYellow,
+    'unchanged' => spacedName.gray,
+    _ => spacedName,
+  };
 
   String get spacedName => ' $name ';
 

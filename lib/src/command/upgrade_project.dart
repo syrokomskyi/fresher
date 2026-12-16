@@ -32,19 +32,23 @@ class UpgradeProject
       pubspec.writeYaml(newContent);
     }
     final countPackages = upgradedPackages.length + skippedPackages.length;
-    output('Upgraded ${upgradedPackages.length}/$countPackages packages'
-        ' into `${pubspec.pathToFileYaml}`.');
+    output(
+      'Upgraded ${upgradedPackages.length}/$countPackages packages'
+      ' into `${pubspec.pathToFileYaml}`.',
+    );
 
-    final upgradedPackagesWithStatus =
-        upgradedPackages.map((package) => PackageWithStatus(
-              package: package,
-              status: UpdatedPackageStatus.modified,
-            ));
-    final skippedPackagesWithStatus =
-        skippedPackages.map((package) => PackageWithStatus(
-              package: package,
-              status: UpdatedPackageStatus.unchanged,
-            ));
+    final upgradedPackagesWithStatus = upgradedPackages.map(
+      (package) => PackageWithStatus(
+        package: package,
+        status: UpdatedPackageStatus.modified,
+      ),
+    );
+    final skippedPackagesWithStatus = skippedPackages.map(
+      (package) => PackageWithStatus(
+        package: package,
+        status: UpdatedPackageStatus.unchanged,
+      ),
+    );
     final packagesWithStatus = <PackageWithStatus>[
       ...upgradedPackagesWithStatus,
       ...skippedPackagesWithStatus,

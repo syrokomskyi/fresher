@@ -24,7 +24,7 @@ const servicePrefix = '.';
 String get newLine => Platform.isWindows
     ? '\r\n'
     : Platform.isMacOS
-        ? '\r'
-        : Platform.isLinux
-            ? '\n'
-            : '\n';
+    ? '\r'
+    : Platform.isLinux
+    ? '\n'
+    : '\n';

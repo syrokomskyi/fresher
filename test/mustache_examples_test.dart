@@ -7,9 +7,7 @@ void main() {
   test('inner value', () {
     final t = Template('{{author.name}}');
     final r = t.renderString({
-      'author': {
-        'name': 'John C. Wright',
-      },
+      'author': {'name': 'John C. Wright'},
     });
     expect(r, 'John C. Wright');
   });

@@ -10,11 +10,11 @@ class FreshVariable extends Equatable implements Comparable<FreshVariable> {
   }) : assert(names.length > 0);
 
   factory FreshVariable.empty() => FreshVariable(
-        scope: '',
-        names: const [''],
-        rawValue: '',
-        leaveSpaces: false,
-      );
+    scope: '',
+    names: const [''],
+    rawValue: '',
+    leaveSpaces: false,
+  );
 
   /// Look at <https://pub.dev/packages/recase>. All from the link above,
   /// but exluded:
@@ -22,19 +22,19 @@ class FreshVariable extends Equatable implements Comparable<FreshVariable> {
   static Set<String> generateNames(String baseName) {
     final s = ReCase(baseName);
     return {baseName}..addAll([
-        s.snakeCase,
-        s.constantCase,
-        s.dotCase,
-        //s.pathCase,
-        s.paramCase,
-        s.pascalCase,
-        s.headerCase,
-        s.titleCase,
-        s.camelCase,
-        s.sentenceCase,
-        baseName.toLowerCase(),
-        baseName.toUpperCase(),
-      ]);
+      s.snakeCase,
+      s.constantCase,
+      s.dotCase,
+      //s.pathCase,
+      s.paramCase,
+      s.pascalCase,
+      s.headerCase,
+      s.titleCase,
+      s.camelCase,
+      s.sentenceCase,
+      baseName.toLowerCase(),
+      baseName.toUpperCase(),
+    ]);
   }
 
   /// A scope.
@@ -73,7 +73,7 @@ class FreshVariable extends Equatable implements Comparable<FreshVariable> {
   Map<String, dynamic> mapped(Iterable<FreshVariable> variables) {
     final l = variables.whereNot((v) => v.hasName(name)).toList();
     return {
-      for (final v in l) v.name: leaveSpaces ? v.rawValue : v.rawValue.trim()
+      for (final v in l) v.name: leaveSpaces ? v.rawValue : v.rawValue.trim(),
     };
   }
 

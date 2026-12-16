@@ -16,8 +16,9 @@ class GitLog extends ACommand<WFile, FresherOptions> {
 
   @override
   Future<WFile> run() async {
-    final path =
-        p.join(fresherOutputFolder, project.sdk, project.id, 'git.log').npath;
+    final path = p
+        .join(fresherOutputFolder, project.sdk, project.id, 'git.log')
+        .npath;
     output('Fetching a log to `$path`...');
 
     const executable = 'git';
@@ -35,17 +36,21 @@ class GitLog extends ACommand<WFile, FresherOptions> {
       rethrow;
     }
 
-    final outputStdout =
-        await process.stdout.transform(utf8.decoder).join(newLine);
+    final outputStdout = await process.stdout
+        .transform(utf8.decoder)
+        .join(newLine);
     final exitCode = await process.exitCode;
     if (exitCode != 0) {
       logger.i(outputStdout);
-      final outputStderr =
-          await process.stderr.transform(utf8.decoder).join(newLine);
+      final outputStderr = await process.stderr
+          .transform(utf8.decoder)
+          .join(newLine);
       logger.e(outputStderr);
-      throw Exception('Process `$executable` with `$args` failed.'
-          ' Exit code is $exitCode.'
-          ' Error output: `$outputStderr`.');
+      throw Exception(
+        'Process `$executable` with `$args` failed.'
+        ' Exit code is $exitCode.'
+        ' Error output: `$outputStderr`.',
+      );
     }
 
     final file = WFile(path)..writeAsText(outputStdout);

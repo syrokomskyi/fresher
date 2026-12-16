@@ -11,11 +11,7 @@ class Fresher {
   FresherOptions get o => options;
 
   /// [path] without [source], [sdk], [projectId] and with some modification.
-  String scope(
-    String path, {
-    String? sdk,
-    String? projectId,
-  }) {
+  String scope(String path, {String? sdk, String? projectId}) {
     var r = path.normalizedPath
         .replaceFirst(o.sourcePath.normalizedPath, '')
         .replaceFirst('$fresherPrefix/', '')
@@ -59,10 +55,9 @@ class Fresher {
   /// A set of all variables from [source], folder [freshPrefix],
   /// file [fresherFile] and files starts with [freshPrefix].
   Iterable<FreshVariable> rootVariables() => {
-        ...allFileVariables(p.join(o.sourcePath, fresherPrefix, fresherFile)),
-        ...allScopeFilesVariables(p.join(o.sourcePath, fresherPrefix)),
-      }.toList()
-        ..sort();
+    ...allFileVariables(p.join(o.sourcePath, fresherPrefix, fresherFile)),
+    ...allScopeFilesVariables(p.join(o.sourcePath, fresherPrefix)),
+  }.toList()..sort();
 
   /// A set of all [File] from [source]/[sdk], folder [freshPrefix].
   /// Ignores empty [Directory]s.
@@ -71,24 +66,22 @@ class Fresher {
     return {
       ...allFiles(path, sdkFileConflictResolutions(sdk)),
       ...rootFiles(),
-    }.toList()
-      ..sort();
+    }.toList()..sort();
   }
 
   /// A set of all variables from [source]/[sdk], folder [freshPrefix].
   /// Ignores empty [Directory]s.
   Iterable<FreshVariable> sdkVariables(String sdk) => {
-        ...allFileVariables(
-          p.join(o.sourcePath, sdk, fresherPrefix, fresherFile),
-          sdk: sdk,
-        ),
-        ...allScopeFilesVariables(
-          p.join(o.sourcePath, sdk, fresherPrefix),
-          sdk: sdk,
-        ),
-        ...rootVariables(),
-      }.toList()
-        ..sort();
+    ...allFileVariables(
+      p.join(o.sourcePath, sdk, fresherPrefix, fresherFile),
+      sdk: sdk,
+    ),
+    ...allScopeFilesVariables(
+      p.join(o.sourcePath, sdk, fresherPrefix),
+      sdk: sdk,
+    ),
+    ...rootVariables(),
+  }.toList()..sort();
 
   /// A set of all [File] from [source]/[sdk]/[projectId], folder [freshPrefix].
   /// Ignores empty [Directory]s.
@@ -97,8 +90,7 @@ class Fresher {
     return {
       ...allFiles(path, projectFileConflictResolutions(sdk, projectId)),
       ...sdkFiles(sdk),
-    }.toList()
-      ..sort();
+    }.toList()..sort();
   }
 
   /// A set of all [FileConflictResolution]s from [source], folder [freshPrefix].
@@ -121,79 +113,75 @@ class Fresher {
   Map<String, FileConflictResolution> projectFileConflictResolutions(
     String sdk,
     String projectId,
-  ) =>
-      {
-        ...allFileConflictResolution(
-          p.join(o.sourcePath, sdk, projectId, fresherPrefix, fresherFile),
-        ),
-        ...sdkFileConflictResolutions(sdk),
-      };
+  ) => {
+    ...allFileConflictResolution(
+      p.join(o.sourcePath, sdk, projectId, fresherPrefix, fresherFile),
+    ),
+    ...sdkFileConflictResolutions(sdk),
+  };
 
   /// A set of all variables from [source]/[sdk]/[projectId], folder [freshPrefix].
   /// Ignores empty [Directory]s.
   Iterable<FreshVariable> projectVariables(String sdk, String projectId) => {
-        ...allFileVariables(
-          p.join(
-            o.sourcePath,
-            sdk,
-            projectId,
-            fresherPrefix,
-            fresherFile,
-          ),
-          sdk: sdk,
-          projectId: projectId,
-        ),
-        ...allScopeFilesVariables(
-          p.join(
-            o.sourcePath,
-            sdk,
-            projectId,
-            fresherPrefix,
-          ),
-          sdk: sdk,
-          projectId: projectId,
-        ),
-        ...sdkVariables(sdk),
-      }.toList()
-        ..sort();
+    ...allFileVariables(
+      p.join(o.sourcePath, sdk, projectId, fresherPrefix, fresherFile),
+      sdk: sdk,
+      projectId: projectId,
+    ),
+    ...allScopeFilesVariables(
+      p.join(o.sourcePath, sdk, projectId, fresherPrefix),
+      sdk: sdk,
+      projectId: projectId,
+    ),
+    ...sdkVariables(sdk),
+  }.toList()..sort();
 
   /// A set of all projects from all [sdks].
-  Iterable<FreshProject> get projects => sdks
-      .map((sdk) => p.join(o.sourcePath, sdk))
-      .map((sourceSdk) => Directory(sourceSdk)
-          .listSync()
-          .whereType<Directory>()
-          .where((e) =>
-              !e.isFresherDirectory &&
-              !e.isServiceEntity &&
-              !e.isInFresherOutputFolder)
-          .map((e) => FreshProject(
-                sdk: p.basename(e.parent.path),
-                id: p.basename(e.path),
-              )))
-      .expand((e) => e)
-      .toList()
-    ..sort();
+  Iterable<FreshProject> get projects =>
+      sdks
+          .map((sdk) => p.join(o.sourcePath, sdk))
+          .map(
+            (sourceSdk) => Directory(sourceSdk)
+                .listSync()
+                .whereType<Directory>()
+                .where(
+                  (e) =>
+                      !e.isFresherDirectory &&
+                      !e.isServiceEntity &&
+                      !e.isInFresherOutputFolder,
+                )
+                .map(
+                  (e) => FreshProject(
+                    sdk: p.basename(e.parent.path),
+                    id: p.basename(e.path),
+                  ),
+                ),
+          )
+          .expand((e) => e)
+          .toList()
+        ..sort();
 
   /// A set of all SDKs from [source].
-  Iterable<String> get sdks => Directory(o.sourcePath)
-      .listSync()
-      .whereType<Directory>()
-      .where((e) =>
-          !e.isFresherDirectory &&
-          !e.isServiceEntity &&
-          !e.isInFresherOutputFolder)
-      .map((e) => p.basename(e.path))
-      .toList()
-    ..sort();
+  Iterable<String> get sdks =>
+      Directory(o.sourcePath)
+          .listSync()
+          .whereType<Directory>()
+          .where(
+            (e) =>
+                !e.isFresherDirectory &&
+                !e.isServiceEntity &&
+                !e.isInFresherOutputFolder,
+          )
+          .map((e) => p.basename(e.path))
+          .toList()
+        ..sort();
 
   /// A resolution by [key].
   /// Default: [FileConflictResolution.overwrite].
   static FileConflictResolution fileConflictResolution(
     String key,
     Map<String, FileConflictResolution> resolutions,
-  ) =>
-      resolutions[key] ?? FileConflictResolution.overwrite;
+  ) => resolutions[key] ?? FileConflictResolution.overwrite;
 
   /// All [FreshFile]s by [path].
   Iterable<FreshFile> allFiles(
@@ -229,15 +217,16 @@ class Fresher {
     final map = <String, FileConflictResolution>{};
     for (final r in resolutions) {
       final o = switch (r) {
-        {
-          'name': String? name,
-          'resolution': String? resolution,
-        } =>
-          (name ?? '', resolution ?? ''),
+        {'name': String? name, 'resolution': String? resolution} => (
+          name ?? '',
+          resolution ?? '',
+        ),
         _ => throw ArgumentError(r, 'resolutions'),
       };
-      map[o.$1] = FileConflictResolution.values
-          .findByName(o.$2, defaults: FileConflictResolution.unspecified)!;
+      map[o.$1] = FileConflictResolution.values.findByName(
+        o.$2,
+        defaults: FileConflictResolution.unspecified,
+      )!;
     }
 
     return map;
@@ -267,7 +256,7 @@ class Fresher {
           names: FreshVariable.generateNames(e.key as String? ?? ''),
           rawValue: '${e.value}',
           leaveSpaces: o.leaveSpaces,
-        )
+        ),
     ];
   }
 
@@ -281,7 +270,8 @@ class Fresher {
         .listSync()
         .whereType<Directory>()
         .where(
-            (dir) => dir.isFresherDirectory && !dir.path.endsWith(fresherFile))
+          (dir) => dir.isFresherDirectory && !dir.path.endsWith(fresherFile),
+        )
         .toList();
     final files = dirs
         .map((dir) => dir.listSync().whereType<File>())
@@ -296,7 +286,7 @@ class Fresher {
               names: FreshVariable.generateNames(w.basenameWithoutExtension),
               rawValue: w.readAsText()!,
               leaveSpaces: o.leaveSpaces,
-            )
+            ),
           ];
 
     return [for (final file in files) ...look(WFile(file))];

@@ -2,10 +2,10 @@ part of '_.dart';
 
 class FreshAllResultRunner extends ResultRunner {
   FreshAllResultRunner(this.options)
-      : projects = [],
-        filesWithStatus = {},
-        packagesWithStatus = {},
-        gitLogs = {};
+    : projects = [],
+      filesWithStatus = {},
+      packagesWithStatus = {},
+      gitLogs = {};
 
   /// See [o].
   final FresherOptions options;

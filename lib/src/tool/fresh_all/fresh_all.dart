@@ -31,8 +31,10 @@ class FreshAll extends Runner<FreshAllResultRunner> {
       result.projects = await GetFreshProjects(options).run();
 
       final all = result.projects.map((p) => '$p').toList();
-      pr('Maintained ${all.length}'
-          ' project${all.length == 1 ? '' : 's'}: $all');
+      pr(
+        'Maintained ${all.length}'
+        ' project${all.length == 1 ? '' : 's'}: $all',
+      );
     }
 
     // 2) For each maintained projects.
@@ -43,9 +45,9 @@ class FreshAll extends Runner<FreshAllResultRunner> {
           await _freshProject(project, result);
         } else {
           printi('\nProject `${project.id}` skipped by filter.');
-          result.packagesWithStatus.addEntries(
-            [MapEntry(project.key, const {})],
-          );
+          result.packagesWithStatus.addEntries([
+            MapEntry(project.key, const {}),
+          ]);
         }
       }
     }
@@ -68,15 +70,19 @@ class FreshAll extends Runner<FreshAllResultRunner> {
     await _freshProjectFiles(project, result);
 
     if (o.noUpgradeDependencies) {
-      pr('\nSkipped an upgrade dependencies,'
-          ' because `--no-upgrade`.');
+      pr(
+        '\nSkipped an upgrade dependencies,'
+        ' because `--no-upgrade`.',
+      );
     } else {
       await _upgradeProject(project, result);
     }
 
     if (o.noGitLogs) {
-      pr('\nSkipped a fetch git log,'
-          ' because `--no-git-log`.');
+      pr(
+        '\nSkipped a fetch git log,'
+        ' because `--no-git-log`.',
+      );
     } else {
       await _gitLog(project, result);
     }
@@ -94,10 +100,7 @@ class FreshAll extends Runner<FreshAllResultRunner> {
       pathPrefix: '..',
       project: project,
     ).run();
-    result.filesWithStatus = {
-      ...result.filesWithStatus,
-      project.key: r,
-    };
+    result.filesWithStatus = {...result.filesWithStatus, project.key: r};
 
     decreaseCurrentIndent();
     pr('Freshed the files for project `$project`.');
@@ -115,10 +118,7 @@ class FreshAll extends Runner<FreshAllResultRunner> {
       pathPrefix: '..',
       project: project,
     ).run();
-    result.packagesWithStatus = {
-      ...result.packagesWithStatus,
-      project.key: r,
-    };
+    result.packagesWithStatus = {...result.packagesWithStatus, project.key: r};
 
     decreaseCurrentIndent();
     pr('Upgraded dependencies for project `$project`.');
@@ -131,15 +131,8 @@ class FreshAll extends Runner<FreshAllResultRunner> {
     pr('\nFetching a git log for project `$project`...');
     increaseCurrentIndent();
 
-    final r = await GitLog(
-      options,
-      pathPrefix: '..',
-      project: project,
-    ).run();
-    result.gitLogs = {
-      ...result.gitLogs,
-      project.key: r,
-    };
+    final r = await GitLog(options, pathPrefix: '..', project: project).run();
+    result.gitLogs = {...result.gitLogs, project.key: r};
 
     decreaseCurrentIndent();
     pr('Fetched a git log for project `$project`.');

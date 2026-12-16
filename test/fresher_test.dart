@@ -9,9 +9,11 @@ import 'package:wfile/wfile.dart';
 
 void main() {
   final source = p.join('test', 'data', 'all_projects');
-  final f = Fresher(FresherOptions()
-    ..sourceDirectory = Directory(source)
-    ..leaveSpaces = false);
+  final f = Fresher(
+    FresherOptions()
+      ..sourceDirectory = Directory(source)
+      ..leaveSpaces = false,
+  );
 
   group('scope', () {
     test('$source/$fresherPrefix/$fresherFile', () {
@@ -25,8 +27,12 @@ void main() {
     });
 
     test('$source/$fresherPrefix/+README.md/whats_new_section.md', () {
-      final path =
-          p.join(source, fresherPrefix, '+README.md', 'whats_new_section.md');
+      final path = p.join(
+        source,
+        fresherPrefix,
+        '+README.md',
+        'whats_new_section.md',
+      );
       expect(f.scope(path), 'readme');
     });
   });
@@ -37,10 +43,10 @@ void main() {
     });
 
     test('projects', () {
-      expect(
-        f.projects.map((p) => '$p').toList(),
-        const ['dart:id_gen', 'flutter:title_widget'],
-      );
+      expect(f.projects.map((p) => '$p').toList(), const [
+        'dart:id_gen',
+        'flutter:title_widget',
+      ]);
     });
   });
 
@@ -259,8 +265,10 @@ void main() {
   test('variables for project, check values', () {
     const sdk = 'dart';
     const projectId = 'id_gen';
-    final r =
-        f.projectVariables(sdk, projectId).map((v) => v.rawValue).toList();
+    final r = f
+        .projectVariables(sdk, projectId)
+        .map((v) => v.rawValue)
+        .toList();
     expect(
       r,
       containsAll([
@@ -420,9 +428,7 @@ void main() {
       final r = f.projectFileConflictResolutions(sdk, projectId);
       expect(
         r,
-        equals({
-          'CHANGELOG.md': FileConflictResolution.doNotOverwrite,
-        }),
+        equals({'CHANGELOG.md': FileConflictResolution.doNotOverwrite}),
       );
     });
   });

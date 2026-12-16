@@ -13,10 +13,10 @@ Future<void> main() async {
 
     test('run', () async {
       final r = await command.run();
-      expect(
-        r.map((p) => '$p').toList(),
-        const ['dart:id_gen', 'flutter:title_widget'],
-      );
+      expect(r.map((p) => '$p').toList(), const [
+        'dart:id_gen',
+        'flutter:title_widget',
+      ]);
     });
   });
 }

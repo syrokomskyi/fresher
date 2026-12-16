@@ -1,10 +1,7 @@
 part of '_.dart';
 
 abstract class ACommand<R, O> extends Equatable {
-  const ACommand(
-    this.options, {
-    this.output = defaultOutput,
-  });
+  const ACommand(this.options, {this.output = defaultOutput});
 
   final O options;
 
