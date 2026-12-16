@@ -1,6 +1,40 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import '../util/cli.dart';
+
+({String runner, String script, String source}) prepareCliSandbox() {
+  final root = Directory.systemTemp.createTempSync('fresher_cli_sandbox');
+  addTearDown(() async {
+    for (var attempt = 0; attempt < 10 && root.existsSync(); attempt++) {
+      try {
+        root.deleteSync(recursive: true);
+      } on FileSystemException {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+    }
+  });
+
+  final runner = Directory(p.join(root.path, 'runner'))
+    ..createSync(recursive: true);
+  final project = Directory(p.join(root.path, 'id_gen'))
+    ..createSync(recursive: true);
+  File(p.join(project.path, 'pubspec.yaml')).writeAsStringSync(
+    File(p.join('test', 'data', 'pubspec_yaml_only', 'pubspec.original.yaml'))
+        .readAsStringSync(),
+  );
+  File(p.join('test', 'data', 'pubspec_yaml_only', 'pubspec.lock'))
+      .copySync(p.join(project.path, 'pubspec.lock'));
+
+  return (
+    runner: p.absolute(runner.path),
+    script: p.absolute('bin/fresher.dart'),
+    source: p.absolute('test/data/all_projects'),
+  );
+}
 
 Future<void> main() async {
   const cli = Cli();
@@ -19,14 +53,15 @@ Future<void> main() async {
       'fresher.dart --projects=id_gen --no-changes --no-upgrade --no-git-logs',
       () {
     test('check maintained projects', () async {
+      final sandbox = prepareCliSandbox();
       final process = await cli.run([
-        'bin/fresher.dart',
+        sandbox.script,
         '--projects=id_gen',
         '--no-changes',
         '--no-upgrade',
         '--no-git-logs',
-        'test/data/all_projects',
-      ]);
+        sandbox.source,
+      ], workingDirectory: sandbox.runner);
       await expectLater(
         process.stdout,
         emitsThrough(startsWith('Maintained ')),
@@ -37,13 +72,14 @@ Future<void> main() async {
 
   group('fresher.dart --projects=id_gen --no-changes --no-git-logs', () {
     test('check upgraded dependencies', () async {
+      final sandbox = prepareCliSandbox();
       final process = await cli.run([
-        'bin/fresher.dart',
+        sandbox.script,
         '--projects=id_gen',
         '--no-changes',
         '--no-git-logs',
-        'test/data/all_projects',
-      ]);
+        sandbox.source,
+      ], workingDirectory: sandbox.runner);
       await expectLater(
         process.stdout,
         emitsThrough(startsWith('Upgraded dependencies for project')),

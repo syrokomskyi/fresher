@@ -11,10 +11,15 @@ class Cli {
   /// exit code 0.
   Future<TestProcess> run(
     List<String> args, {
+    String? workingDirectory,
     Map<String, String>? environment,
   }) async {
-    final process =
-        await TestProcess.start('dart', args, environment: environment);
+    final process = await TestProcess.start(
+      'dart',
+      args,
+      workingDirectory: workingDirectory,
+      environment: environment,
+    );
 
     if (await process.exitCode != 0) {
       process.stdoutStream().listen(print);
