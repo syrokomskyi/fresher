@@ -12,6 +12,10 @@ All notable changes to this project are documented here. Entries are grouped by 
 - Widened the `json_dart` and `wfile` constraints to accept both the previously published 0.x lines and the 1.x stabilization line.
 - Mechanically advanced the pubspec test fixture to 5.0.0 as part of the same fleet-wide reset.
 
+### Fixed
+
+- Made the CLI integration tests skip unrelated git-log generation, removing a hidden dependency on sibling repository state and keeping the test timeout budget focused on the behavior under test.
+
 ## 0.1.5
 
 ### Docs

@@ -15,13 +15,16 @@ Future<void> main() async {
     });
   }, tags: ['windows']);
 
-  group('fresher.dart --projects=id_gen --no-changes --no-upgrade', () {
+  group(
+      'fresher.dart --projects=id_gen --no-changes --no-upgrade --no-git-logs',
+      () {
     test('check maintained projects', () async {
       final process = await cli.run([
         'bin/fresher.dart',
         '--projects=id_gen',
         '--no-changes',
         '--no-upgrade',
+        '--no-git-logs',
         'test/data/all_projects',
       ]);
       await expectLater(
@@ -32,12 +35,13 @@ Future<void> main() async {
     });
   }, tags: ['windows']);
 
-  group('fresher.dart --projects=id_gen --no-changes', () {
+  group('fresher.dart --projects=id_gen --no-changes --no-git-logs', () {
     test('check upgraded dependencies', () async {
       final process = await cli.run([
         'bin/fresher.dart',
         '--projects=id_gen',
         '--no-changes',
+        '--no-git-logs',
         'test/data/all_projects',
       ]);
       await expectLater(
