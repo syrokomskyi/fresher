@@ -31,6 +31,7 @@ dependencies:
   meta: "^1.19.0"
   mustache_template: ^2.0.6
   path: "^1.9.1"
+  platform: ^3.2.0
   process: ^5.0.6
   pub_semver: ^2.2.1
   pub_updater: ^0.6.0
